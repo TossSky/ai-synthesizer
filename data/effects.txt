@@ -1,0 +1,33 @@
+Filter Enabled: true / false
+Filter Frequency: 20-20000
+Filter Resonance: [0, 1]
+Filter Envelope Amount: [-1, 1]
+Filter Type: 
+    10 = LPF24
+    20 = LPF12
+    30 = HPF24
+    40 = HPF12
+    50 = BPF12
+
+Filter Attack: [0, 3] (s)
+Filter Decay: [0, 3] (s)
+Filter Sustain: [0, 1]
+Filter Release: [0, 3] (s)
+
+Delay Enabled: true / false
+Delay Time Mode: 
+    10 = Seconds
+    20 = Beat
+    40 = Beat Triplet
+
+Delay Time: [0.01, 4.0] (s)
+Delay Beat:
+    "1/8";
+    "3/16";
+    "1/4";
+Delay Feedback: [0, 1]
+Delay Mix: [0,0.5]
+
+Reverb Enabled: true / false
+Reverb Decay: [0, 100]
+Reverb Mix: [0,0.5]

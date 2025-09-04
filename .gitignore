@@ -1,0 +1,22 @@
+# Project files
+audio_files
+checkpoints
+
+# Python Packages
+.venv
+
+# IDE
+.vscode
+
+# Cache
+.pytest_cache
+.ruff_cache
+.hypothesis
+*.ipynb_checkpoints*
+**/__pycache__
+
+# Local encironment variables
+.env
+
+# Models
+*.onnx

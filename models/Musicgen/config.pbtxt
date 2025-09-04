@@ -1,0 +1,37 @@
+name: "Musicgen"
+backend: "python"
+max_batch_size: 8
+
+instance_group [
+  {
+    count: 1
+    kind: KIND_GPU
+  }
+]
+
+dynamic_batching {
+  preferred_batch_size: [1, 2, 4, 8]
+  max_queue_delay_microseconds: 15000
+}
+
+
+input [
+    {
+        name: "prompt"
+        data_type: TYPE_STRING
+        dims: [ 1 ]
+    },
+    {
+        name: "duration"
+        data_type: TYPE_INT64
+        dims: [ 1 ] 
+    }
+]
+
+output [
+    {
+        name: "output"
+        data_type: TYPE_FP32
+        dims: [ 2, -1 ]
+    }
+]

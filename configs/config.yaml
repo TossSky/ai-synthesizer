@@ -1,0 +1,48 @@
+use_autoshift: true # if false, the note will be detected and shifted in a special way. More calculations.
+use_llm: true # don't use for testing
+transformers_model: true # will speed up inference, but requires a different structure
+test_several_models: false # use only for testing model versions
+
+# model settings
+model:
+    device: "cuda"
+    number: 0
+    model_path: "./checkpoints/ai_synth_demo_stereo_2exp_v1.1.4"
+    default_version: "default"
+    model_note: "C"
+    model_octave: 4
+    extra_models: '{"v1.1.4": "./checkpoints/ai_synth_demo_stereo_2exp_v1.1.4", "v4.2": "./checkpoints/4_batches_small_stereo_v4_2_transformers", "v4.3": "/mnt/d1_nfs/esedova/servers/ai-synthesizer/checkpoints/4_batches_v4.3_stereo_small_transformers"}' # use test_several_models otherwise "v1.1.1" is default
+
+nlp_model:
+    model_path: "./checkpoints/bert"
+    
+# parameters for generation  
+generation:
+    duration: 3
+    count: 1 # use always 1 to not break a logic
+    top_k: 250 
+    use_sampling: true
+    return_tokens: false
+    progress: true
+
+# parameters for special note shifting (use_autoshift: false)    
+shifting:   
+    steps_per_octave: 12
+    n_fft: 512
+    minimum_octave: 1
+    maximum_octave: 6
+    
+audio:
+    sample_rate: 32000 # don't change
+    format: "wav" # choose output format: wav, mp3, ogg or flac
+    wav_settings:
+        wav_encoding: "PCM_S"
+        wav_bits_per_sample: 16
+    mp3_setting:
+        mp3_compression: 320
+        use_lameenc: false # slower
+        quality: 4  # 2-highest, 7-fastest (special setting) (only for lameenc)
+    ogg_format:
+        ogg_compression: 10
+    flac_format:
+        flac_compression: 0
